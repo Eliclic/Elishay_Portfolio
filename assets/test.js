@@ -19,9 +19,9 @@ cam.position.set(0, 0.4, 13);
 
 scene.add(new THREE.AmbientLight(0x9aa3c0, 1.2));
 const key = new THREE.DirectionalLight(0xdfe6ff, 2.2); key.position.set(-4, 6, 8); scene.add(key);
-const rim = new THREE.PointLight(0xd4b98c, 30, 20); rim.position.set(4, -1, 3); scene.add(rim);
+const rim = new THREE.PointLight(0xe5a93c, 30, 20); rim.position.set(4, -1, 3); scene.add(rim);
 
-const GOLD = 0xd4b98c;
+const GOLD = 0xe5a93c;
 const model = new THREE.Group();
 scene.add(model);
 
@@ -153,7 +153,7 @@ function glowTex(rgb) {
   x.fillStyle = g; x.fillRect(0, 0, 128, 128);
   return new THREE.CanvasTexture(c);
 }
-const sensorGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('212,185,140'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.6 }));
+const sensorGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('229,169,60'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.6 }));
 sensorGlow.scale.set(2.6, 2.6, 1);
 parts.sensor.obj.add(sensorGlow);
 const lensGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('170,185,255'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.18 }));

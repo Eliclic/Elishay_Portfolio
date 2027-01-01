@@ -17,7 +17,7 @@ const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
 cam.position.set(0, 0.2, 13);
 
-const GOLD = 0xd4b98c;
+const GOLD = 0xe5a93c;
 const root = new THREE.Group();
 scene.add(root);
 
@@ -148,14 +148,14 @@ function drawTitle(t, m) {
   if (m > 0) {
     const slide = (1 - m) * -220;
     tctx.save(); tctx.translate(slide, 0);
-    tctx.fillStyle = 'rgba(212,185,140,.95)'; tctx.fillRect(60, 380, 8 + m * 200, 4);
+    tctx.fillStyle = 'rgba(229,169,60,.95)'; tctx.fillRect(60, 380, 8 + m * 200, 4);
     tctx.font = '700 54px Inter, system-ui, sans-serif'; tctx.fillStyle = `rgba(245,245,247,${m})`; tctx.fillText('RATION SOUS', 60, 440);
     tctx.fillText('CONTRÔLE', 60, 496);
-    tctx.font = '500 18px "IBM Plex Mono", monospace'; tctx.fillStyle = `rgba(212,185,140,${m})`; tctx.fillText('COURT MÉTRAGE · EICAR 2026', 64, 366);
+    tctx.font = '500 18px "IBM Plex Mono", monospace'; tctx.fillStyle = `rgba(229,169,60,${m})`; tctx.fillText('COURT MÉTRAGE · EICAR 2026', 64, 366);
     tctx.restore();
     tctx.strokeStyle = `rgba(245,245,247,${0.6 * m})`; tctx.lineWidth = 3;
     tctx.beginPath(); tctx.arc(860, 90, 36 + Math.sin(t * 2) * 5, t, t + 4.4); tctx.stroke();
-    tctx.strokeStyle = `rgba(212,185,140,${0.85 * m})`;
+    tctx.strokeStyle = `rgba(229,169,60,${0.85 * m})`;
     tctx.beginPath(); tctx.arc(860, 90, 20, -t * 1.5, -t * 1.5 + 3.5); tctx.stroke();
   }
   titleTex.needsUpdate = true;
@@ -186,7 +186,7 @@ for (const k in layers) {
 }
 const layerTags = {};
 [['bg', 'PLAN · V1'], ['person', 'ROTO · ALPHA'], ['title', 'MOTION · TITRE']].forEach(([k, s]) => {
-  const p = textPlane([[s, '500 30px "IBM Plex Mono", monospace', 32, 'rgba(212,185,140,.95)']], 1.6, 0.2, 512, 64);
+  const p = textPlane([[s, '500 30px "IBM Plex Mono", monospace', 32, 'rgba(229,169,60,.95)']], 1.6, 0.2, 512, 64);
   p.position.set({ bg: -1.2, person: 0, title: 1.2 }[k], FH / 2 + 0.16, 0);
   layers[k].add(p); layerTags[k] = p;
 });
@@ -274,7 +274,7 @@ for (let i = 0; i < 90; i++) {
 }
 const blade = boxMesh(0.02, 1.9, 0.02, 0xff5a6a, 1, 0xff5a6a, 0.9); blade.position.set(tX(10.5), 0, 0.3); tl.add(blade);
 const playhead = boxMesh(0.025, 2.1, 0.02, 0xf2f2f2, 1, 0xffffff, 0.6); playhead.position.z = 0.22; tl.add(playhead);
-const tlTitle = textPlane([['DaVinci Resolve · Edit · Ration sous contrôle', '500 30px "IBM Plex Mono", monospace', 32, 'rgba(212,185,140,.95)']], 4.4, 0.2, 1100, 64);
+const tlTitle = textPlane([['DaVinci Resolve · Edit · Ration sous contrôle', '500 30px "IBM Plex Mono", monospace', 32, 'rgba(229,169,60,.95)']], 4.4, 0.2, 1100, 64);
 tlTitle.position.set(-TW / 2 + 2.4, 1.32, 0.05); tl.add(tlTitle);
 
 // ---------- Page Color de DaVinci ----------
@@ -314,14 +314,14 @@ const nodes = new THREE.Group(); nodes.position.set(0, -1.45, 0); color.add(node
 });
 const nodeLink = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.69, 0, 0.04), new THREE.Vector3(-0.41, 0, 0.04), new THREE.Vector3(0.41, 0, 0.04), new THREE.Vector3(0.69, 0, 0.04)]), edgeMat(GOLD, 0.9));
 nodes.add(nodeLink);
-const colorTitle = textPlane([['DaVinci Resolve · Color', '500 30px "IBM Plex Mono", monospace', 32, 'rgba(212,185,140,.95)']], 2.6, 0.2, 640, 64);
+const colorTitle = textPlane([['DaVinci Resolve · Color', '500 30px "IBM Plex Mono", monospace', 32, 'rgba(229,169,60,.95)']], 2.6, 0.2, 640, 64);
 colorTitle.position.set(0, 0.95, 0); color.add(colorTitle);
 
 
 // Volet avant / après
 const wipeLine = boxMesh(0.015, FH, 0.01, 0xffffff, 0.9, 0xffffff, 0.8); wipeLine.position.z = 0.05; frame.add(wipeLine);
 const tagLog = textPlane([['LOG', '600 34px "IBM Plex Mono", monospace', 32, 'rgba(255,255,255,.85)', 'center']], 0.5, 0.15, 128, 64);
-const tagFin = textPlane([['FINAL', '600 34px "IBM Plex Mono", monospace', 32, 'rgba(212,185,140,.95)', 'center']], 0.6, 0.15, 160, 64);
+const tagFin = textPlane([['FINAL', '600 34px "IBM Plex Mono", monospace', 32, 'rgba(229,169,60,.95)', 'center']], 0.6, 0.15, 160, 64);
 tagLog.position.set(0.3, FH / 2 - 0.14, 0.01); tagFin.position.set(-0.36, FH / 2 - 0.14, 0.01);
 wipeLine.add(tagLog, tagFin);
 
