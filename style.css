@@ -705,3 +705,6 @@ h1.sr-only+.section{padding-top:clamp(40px,6vw,80px)}
 .platforms{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
 .platform{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:#14171F;border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:500;color:#F5F5F7}
 .platform img{width:20px;height:20px;display:block}
+/* Nombre de vues sous chaque reel */
+.reel-item{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.reel-views{font-size:13px;letter-spacing:.5px;color:#E5A93C;text-align:center}
