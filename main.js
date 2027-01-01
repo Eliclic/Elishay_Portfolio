@@ -45,6 +45,11 @@ if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("
     var inner = link.querySelector('[data-yt]');
     return inner ? inner.getAttribute('data-yt') : null;
   }
+  function startAt(link) {
+    var el = link.hasAttribute('data-start') ? link : link.querySelector('[data-start]');
+    var s = el ? parseInt(el.getAttribute('data-start'), 10) : 0;
+    return s > 0 ? '&start=' + s : '';
+  }
 
   var modal = document.createElement('div');
   modal.className = 'player';
@@ -61,7 +66,7 @@ if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("
   var closeBtn = modal.querySelector('.player-close');
   var lastFocus = null;
 
-  function open(id, linkedin) {
+  function open(id, linkedin, start) {
     lastFocus = document.activeElement;
     // Post LinkedIn : on affiche le post intégré (avec sa vidéo), dans un cadre au format du post.
     frame.classList.toggle('is-post', !!linkedin);
@@ -69,7 +74,7 @@ if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("
       ? '<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:' + encodeURIComponent(linkedin) +
         '" title="Post LinkedIn" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>'
       : '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
-        '?autoplay=1&rel=0&modestbranding=1" title="Vidéo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        '?autoplay=1&rel=0&modestbranding=1' + (start || '') + '" title="Vidéo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     modal.hidden = false;
     document.documentElement.classList.add('player-open');
     closeBtn.focus();
@@ -88,7 +93,7 @@ if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("
     var id = videoId(link);
     if (!(id || linkedin) || link.closest('.explore, .no-player')) return;
     e.preventDefault();
-    open(id, linkedin);
+    open(id, linkedin, startAt(link));
   });
   closeBtn.addEventListener('click', close);
   modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
