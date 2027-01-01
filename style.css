@@ -701,3 +701,7 @@ body{background-color:#0A0C10;background-image:
 /* Titre de page gardé pour les lecteurs d'écran, invisible à l'écran */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 h1.sr-only+.section{padding-top:clamp(40px,6vw,80px)}
+/* Plateformes de diffusion sous le titre d'une mission */
+.platforms{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.platform{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:#14171F;border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:500;color:#F5F5F7}
+.platform img{width:20px;height:20px;display:block}
